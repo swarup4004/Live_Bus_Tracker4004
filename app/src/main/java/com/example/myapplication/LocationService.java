@@ -147,8 +147,6 @@ public class LocationService extends Service {
                 .setMinUpdateDistanceMeters(0)
                 .build();
 
-        Toast.makeText(this, "Acquiring Precise GPS Signal...", Toast.LENGTH_LONG).show();
-
         locationCallback = new LocationCallback() {
             @Override
             public void onLocationResult(LocationResult locationResult) {
@@ -186,11 +184,9 @@ public class LocationService extends Service {
                 .addOnSuccessListener(aVoid -> {
                     updateCount++;
                     Log.d("BusTracker", "Firebase update success (" + updateCount + ")");
-                    updateNotification("Tracking Active: " + busNumber + " (" + updateCount + ")");
                 })
                 .addOnFailureListener(e -> {
                     Log.e("BusTracker", "Firebase update failed: " + e.getMessage());
-                    updateNotification("Sync Error: " + e.getMessage());
                 });
     }
 
@@ -199,7 +195,7 @@ public class LocationService extends Service {
             NotificationChannel serviceChannel = new NotificationChannel(
                     "LocationChannel",
                     "Location Service Channel",
-                    NotificationManager.IMPORTANCE_DEFAULT
+                    NotificationManager.IMPORTANCE_LOW
             );
             NotificationManager manager = getSystemService(NotificationManager.class);
             manager.createNotificationChannel(serviceChannel);
